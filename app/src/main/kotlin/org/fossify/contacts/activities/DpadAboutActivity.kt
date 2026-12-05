@@ -21,6 +21,7 @@ class DpadAboutActivity : SimpleActivity() {
         R.string.dpad_key_call to R.string.dpad_key_call_action,
         R.string.dpad_key_pound to R.string.dpad_key_pound_action,
         R.string.dpad_key_star to R.string.dpad_key_star_action,
+        R.string.dpad_key_digits to org.fossify.commons.R.string.search,
         R.string.dpad_key_left_right to R.string.dpad_key_left_right_action,
         R.string.dpad_key_menu to R.string.dpad_key_menu_action,
         R.string.dpad_key_back to R.string.dpad_key_back_action

@@ -17,6 +17,7 @@
     <string name="dpad_key_call">Call</string>
     <string name="dpad_key_call_action">Call the contact, or the selected number</string>
     <string name="dpad_key_pound">#</string>
+    <string name="dpad_key_digits" translatable="false">0–9</string>
     <string name="dpad_key_pound_action">Send an SMS</string>
     <string name="dpad_key_left_right">← →</string>
     <string name="dpad_key_left_right_action">Switch between contacts, favorites and groups</string>

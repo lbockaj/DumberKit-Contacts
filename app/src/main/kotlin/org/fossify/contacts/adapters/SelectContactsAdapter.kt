@@ -125,7 +125,7 @@ class SelectContactsAdapter(
                     val numberText = phoneNumberToUse?.value ?: ""
                     text = if (textToHighlight.isEmpty()) numberText else numberText.highlightTextPart(textToHighlight, adjustedPrimaryColor, false, true)
                     setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.8f)
                 }
 
                 root.setOnClickListener {
@@ -136,9 +136,10 @@ class SelectContactsAdapter(
                     }
                 }
 
-                contactTmb.beVisibleIf(showContactThumbnails)
+                // the compact rows have no photo
+                contactTmb.beGone()
 
-                if (showContactThumbnails) {
+                if (showContactThumbnails && contactTmb.isVisible()) {
                     val avatarName = when {
                         contact.isABusinessContact() -> contact.getFullCompany()
                         config.startNameWithSurname -> contact.surname

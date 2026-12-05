@@ -15,6 +15,8 @@
 - No app icon over the whole screen while the app starts, and one screen less on the way (faster start)
 - Search results: names starting with the text first, then names containing it, then other matches
 - Smaller photo and rows in a contact's details, smaller "+" button in empty Favorites and Groups
+- Compact rows without photos when picking contacts (favorites, group members)
+- The keypad shortcuts in About list 0–9 (search)
 - New texts translated into all the app's languages
 ### Fixed
 - Closing the search no longer flashes the focus on the top bar

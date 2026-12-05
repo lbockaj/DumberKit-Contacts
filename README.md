@@ -15,7 +15,7 @@ selected. Touch is switched off inside the app, so nothing gets pressed by accid
 <img alt="Contact list" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="19%">
 <img alt="Contact details" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="19%">
 <img alt="Jump to letter" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="19%">
-<img alt="Search" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="19%">
+<img alt="Search by numbers (T9)" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="19%">
 <img alt="Favorites" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="19%">
 </div>
 
