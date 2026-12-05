@@ -13,6 +13,8 @@ import android.provider.ContactsContract
 import android.os.Looper
 import android.os.Handler
 import android.os.LocaleList
+import android.os.SystemClock
+import android.text.InputType
 import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
@@ -46,7 +48,6 @@ import org.fossify.contacts.adapters.ViewPagerAdapter
 import org.fossify.contacts.databinding.ActivityMainBinding
 import org.fossify.contacts.dialogs.ChangeSortingDialog
 import org.fossify.contacts.dialogs.FilterContactSourcesDialog
-import org.fossify.contacts.dialogs.DPAD_OTHER_LETTER
 import org.fossify.contacts.dialogs.DpadLetterDialog
 import org.fossify.contacts.extensions.callContact
 import org.fossify.contacts.extensions.config
@@ -57,7 +58,10 @@ import org.fossify.contacts.fragments.FavoritesFragment
 import org.fossify.contacts.fragments.GroupsFragment
 import org.fossify.contacts.fragments.MyViewPagerFragment
 import org.fossify.contacts.helpers.ALL_TABS_MASK
+import org.fossify.contacts.helpers.ContactsCache
 import org.fossify.contacts.helpers.ContactsChanges
+import org.fossify.contacts.helpers.dpadLetter
+import org.fossify.contacts.helpers.DIGIT_SEARCH_NUMBERS
 import org.fossify.contacts.helpers.applyDpadFocusHighlight
 import org.fossify.contacts.helpers.focusItem
 import org.fossify.contacts.helpers.focusedAdapterPosition
@@ -70,7 +74,8 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
     private var werePermissionsHandled = false
     private var isFirstResume = true
     private var isGettingContacts = false
-    private var focusTopBarOnStart = true
+    private var cachedListShown = false
+    private var focusListOnStart = true
 
     /** Title of a group just created on the Groups tab, focused once the list is reloaded ("" = just the list). */
     var focusGroupAfterRefresh: String? = null
@@ -286,11 +291,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         }
     }
 
-    /** Same first letter as the list's fast scroller (accents removed), anything else than A–Z under "#". */
-    private fun letterOf(contact: Contact): String {
-        val letter = contact.getFirstLetter()
-        return if (letter.length == 1 && letter[0] in 'A'..'Z') letter else DPAD_OTHER_LETTER
-    }
+    private fun letterOf(contact: Contact) = contact.dpadLetter()
 
     /**
      * The neighbouring tabs stay laid out next to the visible one, so up/down could move the focus into their lists,
@@ -423,7 +424,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         return true
     }
 
-    private fun openSearch() {
+    private fun openSearch(onKeyboardShown: () -> Unit = {}) {
         if (!isSearchOpen) {
             getAllFragments().forEach { it?.finishActMode() }
             binding.mainToolbar.beGone()
@@ -431,15 +432,22 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         }
 
         binding.mainSearchInput.apply {
+            // by numbers the keyboard types digits (Traditional T9 switches to 123), as text letters by letter (ABC);
+            // group names are always text
+            inputType = if (config.dpadDigitSearch == DIGIT_SEARCH_NUMBERS && getCurrentFragment() !is GroupsFragment) {
+                InputType.TYPE_CLASS_PHONE
+            } else {
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            }
             setText("")
             moveFocusOutOfList { requestFocus() }
-            showSearchKeyboard(this)
+            showSearchKeyboard(this, onShown = onKeyboardShown)
         }
         getCurrentFragment()?.onSearchQueryChanged("")
     }
 
     /** Connects the phone's keyboard (e.g. Traditional T9) right away, so it's active before the first key press. */
-    private fun showSearchKeyboard(input: EditText, attemptsLeft: Int = 10) {
+    private fun showSearchKeyboard(input: EditText, attemptsLeft: Int = 10, onShown: () -> Unit = {}) {
         input.postDelayed({
             if (!isSearchOpen || isDestroyed) {
                 return@postDelayed
@@ -448,8 +456,10 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             val inputMethodManager = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
             if (!input.hasWindowFocus() || !inputMethodManager.showSoftInput(input, InputMethodManager.SHOW_IMPLICIT)) {
                 if (attemptsLeft > 0) {
-                    showSearchKeyboard(input, attemptsLeft - 1)
+                    showSearchKeyboard(input, attemptsLeft - 1, onShown)
                 }
+            } else {
+                onShown()
             }
         }, 50)
     }
@@ -459,15 +469,41 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             return
         }
 
-        hideKeyboard()
+        // Commons' hideKeyboard() clears the focus, and a row redrawn with the full list lost it to "Ab": the pager
+        // holds it (without a frame, no row can take it) until the full list is back
+        (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(window.decorView.windowToken, 0)
+        holdFocusInEmptyTab()
+        binding.viewPager.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
         binding.mainSearchInput.setText("")
         binding.mainSearchBar.beGone()
         binding.mainToolbar.beVisible()
         getAllFragments().forEach { it?.onSearchClosed() }
         binding.root.post {
+            binding.viewPager.descendantFocusability = ViewGroup.FOCUS_BEFORE_DESCENDANTS
             if (!focusCurrentList()) {
                 binding.mainSearch.requestFocus()
             }
+        }
+    }
+
+    /**
+     * A digit pressed outside the search field opens the search and passes the key on to the phone's keyboard once it's
+     * connected, so it types its letter, or the digit itself when searching by numbers (see openSearch).
+     */
+    private fun openSearchWithKey(keyCode: Int) {
+        openSearch {
+            // the keyboard was just connected, give it a moment to start taking keys
+            binding.mainSearchInput.postDelayed({
+                if (isSearchOpen && currentFocus == binding.mainSearchInput) {
+                    val time = SystemClock.uptimeMillis()
+                    try {
+                        window.injectInputEvent(KeyEvent(time, time, KeyEvent.ACTION_DOWN, keyCode, 0))
+                        window.injectInputEvent(KeyEvent(time, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, keyCode, 0))
+                    } catch (ignored: Throwable) {
+                        // not available on this Android version: the search just opens
+                    }
+                }
+            }, 100)
         }
     }
 
@@ -574,6 +610,14 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             return true
         }
 
+        // the search opens on key up, else the key up would reach the keyboard without its key down
+        if (event.keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 && event.action == KeyEvent.ACTION_UP && !event.isCanceled &&
+            currentFocus !is EditText && getCurrentFragment() !is GroupsFragment
+        ) {
+            openSearchWithKey(event.keyCode)
+            return true
+        }
+
         if (event.action == KeyEvent.ACTION_DOWN && handleKeyDown(event)) {
             return true
         }
@@ -648,6 +692,11 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
                     return true
                 }
                 return false
+            }
+
+            in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> {
+                // the search opens on key up (dispatchKeyEvent)
+                return !inEditText && getCurrentFragment() !is GroupsFragment
             }
 
             KeyEvent.KEYCODE_SEARCH -> {
@@ -961,10 +1010,21 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         pausedListPosition = -1
         contactsChanged = false
         ContactsChanges.pending = false
+
+        // at the first start the list of the last start shows right away, the fresh one replaces it shortly after
+        // (not without the contacts permission, it may have been taken away meanwhile)
+        val cached = if (!cachedListShown && hasPermission(PERMISSION_READ_CONTACTS)) ContactsCache.take(this) else null
+        cachedListShown = true
+        if (cached != null) {
+            showContacts(cached.contacts, cached.visibleSources, ALL_TABS_MASK, focusedPosition, restoreFocus)
+            isGettingContacts = true
+        }
+
         ensureBackgroundThread {
             // finding out the visible accounts queries the database, do it here instead of on the main thread
             val visibleSources = getVisibleContactSources()
             ContactsHelper(this).getContacts { contacts ->
+                ContactsCache.save(this, contacts, visibleSources)
                 showContacts(contacts, visibleSources, refreshTabsMask, focusedPosition, restoreFocus)
             }
         }
@@ -1016,10 +1076,10 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
                     val focused = currentFocus
                     if (focusGroupAfterRefresh != null) {
                         // handled by focusPendingGroup once the groups are loaded
-                    } else if (focusTopBarOnStart) {
-                        // at startup the focus is on the "Ab" button
-                        focusTopBarOnStart = false
-                        if (!isSearchOpen) {
+                    } else if (focusListOnStart) {
+                        // at startup the focus is on the first contact, or on "Ab" when there is none
+                        focusListOnStart = false
+                        if (!isSearchOpen && !focusCurrentList(0)) {
                             focusTopBar()
                         }
                     } else if (restoreFocus || focused == null || !focused.isAttachedToWindow || focused == binding.viewPager) {

@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Atspalvis</string>
     <string name="dpad_jump_to_letter">Pereiti prie raidės</string>
     <string name="dpad_touch_input">Leisti valdyti lietimu</string>
+    <string name="dpad_digit_search">Ieškoti paspaudus skaičiaus klavišą</string>
+    <string name="dpad_digit_search_text">Tekstas</string>
+    <string name="dpad_digit_search_numbers">Skaičiai</string>
 </resources>

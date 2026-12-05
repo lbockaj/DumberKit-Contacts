@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">음영</string>
     <string name="dpad_jump_to_letter">글자로 이동</string>
     <string name="dpad_touch_input">터치 입력 허용</string>
+    <string name="dpad_digit_search">숫자 키를 누르면 검색</string>
+    <string name="dpad_digit_search_text">텍스트</string>
+    <string name="dpad_digit_search_numbers">숫자</string>
 </resources>

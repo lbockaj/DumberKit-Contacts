@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">גוון</string>
     <string name="dpad_jump_to_letter">מעבר לאות</string>
     <string name="dpad_touch_input">אפשר קלט מגע</string>
+    <string name="dpad_digit_search">חיפוש בלחיצה על מקש ספרה</string>
+    <string name="dpad_digit_search_text">טקסט</string>
+    <string name="dpad_digit_search_numbers">מספרים</string>
 </resources>

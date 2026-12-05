@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nijansa</string>
     <string name="dpad_jump_to_letter">Idi na slovo</string>
     <string name="dpad_touch_input">Dopusti unos dodirom</string>
+    <string name="dpad_digit_search">Traži pritiskom na brojčanu tipku</string>
+    <string name="dpad_digit_search_text">Tekst</string>
+    <string name="dpad_digit_search_numbers">Brojevi</string>
 </resources>

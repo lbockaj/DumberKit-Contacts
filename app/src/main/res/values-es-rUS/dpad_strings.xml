@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Tono</string>
     <string name="dpad_jump_to_letter">Ir a la letra</string>
     <string name="dpad_touch_input">Permitir el control táctil</string>
+    <string name="dpad_digit_search">Buscar al presionar una tecla numérica</string>
+    <string name="dpad_digit_search_text">Texto</string>
+    <string name="dpad_digit_search_numbers">Números</string>
 </resources>

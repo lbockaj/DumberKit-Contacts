@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">深淺</string>
     <string name="dpad_jump_to_letter">跳至字母</string>
     <string name="dpad_touch_input">允許觸控輸入</string>
+    <string name="dpad_digit_search">按數字鍵時搜尋</string>
+    <string name="dpad_digit_search_text">文字</string>
+    <string name="dpad_digit_search_numbers">數字</string>
 </resources>

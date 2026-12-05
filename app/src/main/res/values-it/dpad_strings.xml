@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Tonalità</string>
     <string name="dpad_jump_to_letter">Vai alla lettera</string>
     <string name="dpad_touch_input">Consenti l’input touch</string>
+    <string name="dpad_digit_search">Cerca premendo un tasto numerico</string>
+    <string name="dpad_digit_search_text">Testo</string>
+    <string name="dpad_digit_search_numbers">Numeri</string>
 </resources>

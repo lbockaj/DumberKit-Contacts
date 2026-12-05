@@ -3,12 +3,16 @@ package org.fossify.contacts.helpers
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.CompoundButton
+import com.google.android.material.button.MaterialButton
+import org.fossify.commons.extensions.adjustAlpha
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.contacts.R
 import org.fossify.contacts.extensions.config
@@ -26,7 +30,9 @@ private const val COVER_INTERVAL_MS = 250L
 
 /** Activity window callback that, while a dialog or popup of this app has the focus, makes those windows untouchable. */
 class NoTouchWindowCallback(private val wrapped: Window.Callback, private val activity: Activity) : Window.Callback by wrapped {
-    private var hasWindowFocus = true
+    // a dialog opened while the screen starts (permission request) takes the focus before the activity ever has it,
+    // so no focus change would report it
+    private var hasWindowFocus = activity.hasWindowFocus()
 
     // look for new windows as long as one of them has the focus: a dialog can open right from the menu or another
     // dialog, without the activity getting the focus in between
@@ -36,6 +42,12 @@ class NoTouchWindowCallback(private val wrapped: Window.Callback, private val ac
                 coverOtherWindows()
                 activity.window.decorView.postDelayed(this, COVER_INTERVAL_MS)
             }
+        }
+    }
+
+    init {
+        if (!hasWindowFocus) {
+            activity.window.decorView.post(coverWhileUnfocused)
         }
     }
 
@@ -109,17 +121,19 @@ private fun coverOtherWindows() {
 
 /**
  * Dialog buttons keep their own style (dpad_dialog_buttons.xml), only the focused one gets the text color: its label
- * in the primary color was hard to read on the tinted background.
+ * in the primary color was hard to read on the tinted background. The frame gets the app's primary color, the dialog
+ * theme's one was too pale to see.
  */
 private fun colorFocusedDialogButtons(view: View) {
     if (view is Button && view !is CompoundButton && view.getTag(R.id.dpad_focus_prepared) == null) {
         view.setTag(R.id.dpad_focus_prepared, true)
-        view.setTextColor(
-            ColorStateList(
-                arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
-                intArrayOf(view.context.getProperTextColor(), view.currentTextColor)
-            )
-        )
+        val focusedState = arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf())
+        view.setTextColor(ColorStateList(focusedState, intArrayOf(view.context.getProperTextColor(), view.currentTextColor)))
+        if (view is MaterialButton) {
+            val primary = view.context.getProperPrimaryColor()
+            view.strokeColor = ColorStateList(focusedState, intArrayOf(primary, Color.TRANSPARENT))
+            view.backgroundTintList = ColorStateList(focusedState, intArrayOf(primary.adjustAlpha(0.3f), Color.TRANSPARENT))
+        }
     } else if (view is ViewGroup) {
         for (i in 0 until view.childCount) {
             colorFocusedDialogButtons(view.getChildAt(i))

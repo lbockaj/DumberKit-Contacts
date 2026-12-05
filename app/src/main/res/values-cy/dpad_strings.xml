@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Arlliw</string>
     <string name="dpad_jump_to_letter">Neidio i lythyren</string>
     <string name="dpad_touch_input">Caniatáu mewnbwn cyffwrdd</string>
+    <string name="dpad_digit_search">Chwilio wrth wasgu bysell rif</string>
+    <string name="dpad_digit_search_text">Testun</string>
+    <string name="dpad_digit_search_numbers">Rhifau</string>
 </resources>

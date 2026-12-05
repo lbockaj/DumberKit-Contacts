@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">سایه</string>
     <string name="dpad_jump_to_letter">رفتن به حرف</string>
     <string name="dpad_touch_input">اجازه ورودی لمسی</string>
+    <string name="dpad_digit_search">جستجو با فشردن کلید عددی</string>
+    <string name="dpad_digit_search_text">متن</string>
+    <string name="dpad_digit_search_numbers">اعداد</string>
 </resources>

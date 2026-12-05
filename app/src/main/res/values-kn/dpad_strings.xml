@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">ಛಾಯೆ</string>
     <string name="dpad_jump_to_letter">ಅಕ್ಷರಕ್ಕೆ ಹೋಗಿ</string>
     <string name="dpad_touch_input">ಸ್ಪರ್ಶ ಇನ್‌ಪುಟ್ ಅನುಮತಿಸಿ</string>
+    <string name="dpad_digit_search">ಸಂಖ್ಯೆ ಕೀ ಒತ್ತಿದಾಗ ಹುಡುಕಿ</string>
+    <string name="dpad_digit_search_text">ಪಠ್ಯ</string>
+    <string name="dpad_digit_search_numbers">ಸಂಖ್ಯೆಗಳು</string>
 </resources>

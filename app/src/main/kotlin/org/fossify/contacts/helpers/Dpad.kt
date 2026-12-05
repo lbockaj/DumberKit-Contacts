@@ -22,6 +22,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -175,7 +176,7 @@ fun TextView.makeRoundAddButton(label: String) {
     contentDescription = label
     text = "+"
     paintFlags = paintFlags and Paint.UNDERLINE_TEXT_FLAG.inv()
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 30f)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
     includeFontPadding = false
     gravity = Gravity.CENTER
     setPadding(0, 0, 0, (2 * density).toInt())
@@ -186,17 +187,19 @@ fun TextView.makeRoundAddButton(label: String) {
     layoutParams = layoutParams?.apply {
         width = size
         height = size
+        // a bit lower, apart from the text above it
+        (this as? ViewGroup.MarginLayoutParams)?.topMargin = resources.getDimensionPixelSize(R.dimen.dpad_round_add_button_margin_top)
     }
 
     val circle = GradientDrawable().apply {
         shape = GradientDrawable.OVAL
         setColor(primary)
     }
-    background = InsetDrawable(circle, (6 * density).toInt())
+    background = InsetDrawable(circle, (4 * density).toInt())
     foreground = StateListDrawable().apply {
         addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
             shape = GradientDrawable.OVAL
-            setStroke((3 * density).toInt(), context.getProperTextColor())
+            setStroke((2 * density).toInt(), context.getProperTextColor())
         })
     }
 }

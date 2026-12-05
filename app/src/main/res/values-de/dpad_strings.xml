@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Farbton</string>
     <string name="dpad_jump_to_letter">Zum Buchstaben springen</string>
     <string name="dpad_touch_input">Touch-Eingabe erlauben</string>
+    <string name="dpad_digit_search">Suchen beim Drücken einer Zifferntaste</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Zahlen</string>
 </resources>

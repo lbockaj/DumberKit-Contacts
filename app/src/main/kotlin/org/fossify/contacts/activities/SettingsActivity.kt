@@ -13,6 +13,8 @@ import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.RadioItem
 import org.fossify.contacts.R
+import org.fossify.contacts.helpers.DIGIT_SEARCH_NUMBERS
+import org.fossify.contacts.helpers.DIGIT_SEARCH_TEXT
 import org.fossify.contacts.helpers.applyDpadFocusHighlight
 import org.fossify.contacts.helpers.applyTouchInputSetting
 import org.fossify.contacts.helpers.dpadCompactTopBar
@@ -65,6 +67,7 @@ class SettingsActivity : SimpleActivity() {
         setupMergeDuplicateContacts()
         setupShowCallConfirmation()
         setupTouchInput()
+        setupDigitSearch()
         setupShowDialpadButton()
         setupShowPrivateContacts()
         setupOnContactClick()
@@ -300,6 +303,25 @@ class SettingsActivity : SimpleActivity() {
             applyTouchInputSetting()
         }
     }
+
+    private fun setupDigitSearch() {
+        binding.settingsDigitSearch.text = getDigitSearchText()
+        binding.settingsDigitSearchHolder.setOnClickListener {
+            val items = arrayListOf(
+                RadioItem(DIGIT_SEARCH_TEXT, getString(R.string.dpad_digit_search_text)),
+                RadioItem(DIGIT_SEARCH_NUMBERS, getString(R.string.dpad_digit_search_numbers))
+            )
+
+            DpadRadioGroupDialog(this@SettingsActivity, items, config.dpadDigitSearch) {
+                config.dpadDigitSearch = it as Int
+                binding.settingsDigitSearch.text = getDigitSearchText()
+            }
+        }
+    }
+
+    private fun getDigitSearchText() = getString(
+        if (config.dpadDigitSearch == DIGIT_SEARCH_NUMBERS) R.string.dpad_digit_search_numbers else R.string.dpad_digit_search_text
+    )
 
     private fun setupShowCallConfirmation() {
         binding.settingsShowCallConfirmation.isChecked = config.showCallConfirmation

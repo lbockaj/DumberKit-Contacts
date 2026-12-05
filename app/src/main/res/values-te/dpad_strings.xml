@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">ఛాయ</string>
     <string name="dpad_jump_to_letter">అక్షరానికి వెళ్ళు</string>
     <string name="dpad_touch_input">టచ్ ఇన్‌పుట్‌ను అనుమతించు</string>
+    <string name="dpad_digit_search">సంఖ్య కీ నొక్కినప్పుడు వెతుకు</string>
+    <string name="dpad_digit_search_text">టెక్స్ట్</string>
+    <string name="dpad_digit_search_numbers">సంఖ్యలు</string>
 </resources>

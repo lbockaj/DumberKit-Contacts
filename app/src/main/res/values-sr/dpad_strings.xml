@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Нијанса</string>
     <string name="dpad_jump_to_letter">Иди на слово</string>
     <string name="dpad_touch_input">Дозволи унос додиром</string>
+    <string name="dpad_digit_search">Претражи притиском на нумерички тастер</string>
+    <string name="dpad_digit_search_text">Текст</string>
+    <string name="dpad_digit_search_numbers">Бројеви</string>
 </resources>

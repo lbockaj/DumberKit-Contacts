@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Tom</string>
     <string name="dpad_jump_to_letter">Ir para a letra</string>
     <string name="dpad_touch_input">Permitir entrada tátil</string>
+    <string name="dpad_digit_search">Pesquisar ao premir uma tecla numérica</string>
+    <string name="dpad_digit_search_text">Texto</string>
+    <string name="dpad_digit_search_numbers">Números</string>
 </resources>

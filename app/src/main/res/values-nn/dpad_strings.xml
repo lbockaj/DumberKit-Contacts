@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nyanse</string>
     <string name="dpad_jump_to_letter">Gå til bokstav</string>
     <string name="dpad_touch_input">Tillat berøring</string>
+    <string name="dpad_digit_search">Søk ved trykk på ein talltast</string>
+    <string name="dpad_digit_search_text">Tekst</string>
+    <string name="dpad_digit_search_numbers">Tal</string>
 </resources>

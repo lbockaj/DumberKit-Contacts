@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Rona</string>
     <string name="dpad_jump_to_letter">Lompat ke huruf</string>
     <string name="dpad_touch_input">Benarkan input sentuh</string>
+    <string name="dpad_digit_search">Cari apabila kekunci nombor ditekan</string>
+    <string name="dpad_digit_search_text">Teks</string>
+    <string name="dpad_digit_search_numbers">Nombor</string>
 </resources>

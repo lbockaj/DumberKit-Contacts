@@ -14,6 +14,10 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(DPAD_TOUCH_ENABLED, false)
         set(dpadTouchEnabled) = prefs.edit().putBoolean(DPAD_TOUCH_ENABLED, dpadTouchEnabled).apply()
 
+    var dpadDigitSearch: Int
+        get() = prefs.getInt(DPAD_DIGIT_SEARCH, DIGIT_SEARCH_TEXT)
+        set(dpadDigitSearch) = prefs.edit().putInt(DPAD_DIGIT_SEARCH, dpadDigitSearch).apply()
+
     var showTabs: Int
         get() = prefs.getInt(SHOW_TABS, ALL_TABS_MASK)
         set(showTabs) = prefs.edit().putInt(SHOW_TABS, showTabs).apply()

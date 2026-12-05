@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nuanco</string>
     <string name="dpad_jump_to_letter">Iri al litero</string>
     <string name="dpad_touch_input">Permesi tuŝan enigon</string>
+    <string name="dpad_digit_search">Serĉi post premo de cifera klavo</string>
+    <string name="dpad_digit_search_text">Teksto</string>
+    <string name="dpad_digit_search_numbers">Ciferoj</string>
 </resources>

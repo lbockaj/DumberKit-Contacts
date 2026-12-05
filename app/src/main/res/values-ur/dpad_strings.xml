@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">شیڈ</string>
     <string name="dpad_jump_to_letter">حرف پر جائیں</string>
     <string name="dpad_touch_input">ٹچ ان پٹ کی اجازت دیں</string>
+    <string name="dpad_digit_search">نمبر کی دبانے پر تلاش کریں</string>
+    <string name="dpad_digit_search_text">متن</string>
+    <string name="dpad_digit_search_numbers">نمبر</string>
 </resources>

@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Оттенок</string>
     <string name="dpad_jump_to_letter">Перейти к букве</string>
     <string name="dpad_touch_input">Разрешить сенсорное управление</string>
+    <string name="dpad_digit_search">Искать при нажатии цифровой клавиши</string>
+    <string name="dpad_digit_search_text">Текст</string>
+    <string name="dpad_digit_search_numbers">Цифры</string>
 </resources>

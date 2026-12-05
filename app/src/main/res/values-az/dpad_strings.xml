@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Çalar</string>
     <string name="dpad_jump_to_letter">Hərfə keç</string>
     <string name="dpad_touch_input">Toxunma ilə idarəyə icazə ver</string>
+    <string name="dpad_digit_search">Rəqəm düyməsi basıldıqda axtar</string>
+    <string name="dpad_digit_search_text">Mətn</string>
+    <string name="dpad_digit_search_numbers">Rəqəmlər</string>
 </resources>

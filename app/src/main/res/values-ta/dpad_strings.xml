@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">சாயல்</string>
     <string name="dpad_jump_to_letter">எழுத்துக்குச் செல்</string>
     <string name="dpad_touch_input">தொடு உள்ளீட்டை அனுமதி</string>
+    <string name="dpad_digit_search">எண் விசையை அழுத்தும்போது தேடு</string>
+    <string name="dpad_digit_search_text">உரை</string>
+    <string name="dpad_digit_search_numbers">எண்கள்</string>
 </resources>

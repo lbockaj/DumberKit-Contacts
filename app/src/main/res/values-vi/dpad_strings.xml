@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Sắc độ</string>
     <string name="dpad_jump_to_letter">Chuyển đến chữ cái</string>
     <string name="dpad_touch_input">Cho phép nhập bằng cảm ứng</string>
+    <string name="dpad_digit_search">Tìm khi nhấn phím số</string>
+    <string name="dpad_digit_search_text">Văn bản</string>
+    <string name="dpad_digit_search_numbers">Số</string>
 </resources>

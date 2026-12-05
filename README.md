@@ -27,7 +27,7 @@ the selected item, **Menu** shows what you can do on the current screen and **Ba
 ### Contact list
 
 The main screen has three tabs – Contacts, Favorites and Groups – and opens on the one you used last. The focus
-starts on the **Ab** button in the top bar, one press of ↓ takes you to the first contact.
+starts on the first contact.
 
 | Key | What it does |
 | --- | --- |
@@ -38,6 +38,7 @@ starts on the **Ab** button in the top bar, one press of ↓ takes you to the fi
 | **Call** (green key) | Call the selected contact |
 | **#** | Send an SMS to the selected contact |
 | **\*** | Jump to a letter (same as the *Ab* button) |
+| **0–9** | Open the search with that key (see below) |
 | **Menu** | New contact, sort, filter, dialer, settings, about |
 | **Back** | Back to the first contact; pressing it there leaves the app |
 
@@ -50,7 +51,9 @@ starts on the **Ab** button in the top bar, one press of ↓ takes you to the fi
 - **Search** – the magnifier in the top bar (or the phone's Search key) opens the search field with the keyboard
   ready. With [Traditional T9](https://github.com/sspanak/tt9) it starts in letter (ABC) mode, so you can type a
   name right away. Names that start with what you typed come first. **OK** or **↓** moves to the results, **Back**
-  closes the search. Typing on the list itself doesn't start a search, so a stray key press does nothing.
+  closes the search. A number key on the list opens the search too and types its first letter. With *Settings →
+  Search when a number key is pressed → Numbers* the search field types digits instead: `5646` finds John (the
+  letters on the keys, like smart dial on old phones) and phone numbers containing it.
 
 ### Contact details
 

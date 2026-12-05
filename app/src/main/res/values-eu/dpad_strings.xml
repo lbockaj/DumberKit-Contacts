@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Ñabardura</string>
     <string name="dpad_jump_to_letter">Joan letrara</string>
     <string name="dpad_touch_input">Baimendu ukipen bidezko sarrera</string>
+    <string name="dpad_digit_search">Bilatu zenbaki-tekla bat sakatzean</string>
+    <string name="dpad_digit_search_text">Testua</string>
+    <string name="dpad_digit_search_numbers">Zenbakiak</string>
 </resources>

@@ -12,3 +12,10 @@
     private java.util.LinkedHashMap predefinedThemes;
     private int curAppIconColor;
 }
+
+# Contacts cache (helpers/ContactsCache.kt): Gson needs the field types of the contact models, including the element
+# types of their lists (phone numbers, emails…), else it reads them back as plain maps
+-keepattributes Signature
+-keepclassmembers,allowobfuscation class org.fossify.commons.models.** {
+    <fields>;
+}

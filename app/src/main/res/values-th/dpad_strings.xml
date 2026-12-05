@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">เฉดสี</string>
     <string name="dpad_jump_to_letter">ไปที่ตัวอักษร</string>
     <string name="dpad_touch_input">อนุญาตการป้อนข้อมูลแบบสัมผัส</string>
+    <string name="dpad_digit_search">ค้นหาเมื่อกดปุ่มตัวเลข</string>
+    <string name="dpad_digit_search_text">ข้อความ</string>
+    <string name="dpad_digit_search_numbers">ตัวเลข</string>
 </resources>

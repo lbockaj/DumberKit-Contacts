@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Ton</string>
     <string name="dpad_jump_to_letter">Harfe git</string>
     <string name="dpad_touch_input">Dokunmatik girişe izin ver</string>
+    <string name="dpad_digit_search">Rakam tuşuna basıldığında ara</string>
+    <string name="dpad_digit_search_text">Metin</string>
+    <string name="dpad_digit_search_numbers">Rakamlar</string>
 </resources>

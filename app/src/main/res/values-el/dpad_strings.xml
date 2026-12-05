@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Απόχρωση</string>
     <string name="dpad_jump_to_letter">Μετάβαση σε γράμμα</string>
     <string name="dpad_touch_input">Να επιτρέπεται η αφή</string>
+    <string name="dpad_digit_search">Αναζήτηση με το πάτημα αριθμητικού πλήκτρου</string>
+    <string name="dpad_digit_search_text">Κείμενο</string>
+    <string name="dpad_digit_search_numbers">Αριθμοί</string>
 </resources>

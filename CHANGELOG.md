@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.1.0] - 2026-12-05
+### Added
+- A number key in the list opens the search: Settings → "Search when a number key is pressed" picks Text (the
+  keyboard types the key's letter, as usual with Traditional T9) or Numbers (the search field types digits, 5646 finds
+  John, phone numbers match too)
+- The contact list is split by first letters
+- The list of the last start shows right away, the fresh one replaces it a moment later
+- The first starts after installing or updating are as fast as the later ones (baseline profile)
+### Changed
+- Compact list rows without photos, more contacts fit on the screen
+- The phone numbers under the names are off by default (once for everyone), Settings → "Show phone numbers"
+- The first contact has the focus when the app opens
+- No app icon over the whole screen while the app starts, and one screen less on the way (faster start)
+- Search results: names starting with the text first, then names containing it, then other matches
+- Smaller photo and rows in a contact's details, smaller "+" button in empty Favorites and Groups
+- New texts translated into all the app's languages
+### Fixed
+- Closing the search no longer flashes the focus on the top bar
+- A dialog opened right at the start (e.g. a permission request) shows the focused button right away; the frame of the
+  focused dialog button has the app's color
+
 ## [1.0.1] - 2026-10-16
 ### Fixed
 - Contacts imported into the phone storage show up right away, not only after reopening the app

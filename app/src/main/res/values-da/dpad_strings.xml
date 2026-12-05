@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nuance</string>
     <string name="dpad_jump_to_letter">Gå til bogstav</string>
     <string name="dpad_touch_input">Tillad touchbetjening</string>
+    <string name="dpad_digit_search">Søg ved tryk på en taltast</string>
+    <string name="dpad_digit_search_text">Tekst</string>
+    <string name="dpad_digit_search_numbers">Tal</string>
 </resources>

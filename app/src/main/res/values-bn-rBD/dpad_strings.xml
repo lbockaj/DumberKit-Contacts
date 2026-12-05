@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">শেড</string>
     <string name="dpad_jump_to_letter">অক্ষরে যান</string>
     <string name="dpad_touch_input">স্পর্শ ইনপুট চালু করুন</string>
+    <string name="dpad_digit_search">সংখ্যা কী চাপলে খুঁজুন</string>
+    <string name="dpad_digit_search_text">টেক্সট</string>
+    <string name="dpad_digit_search_numbers">সংখ্যা</string>
 </resources>

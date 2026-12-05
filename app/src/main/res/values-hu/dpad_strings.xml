@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Árnyalat</string>
     <string name="dpad_jump_to_letter">Ugrás betűre</string>
     <string name="dpad_touch_input">Érintéses vezérlés engedélyezése</string>
+    <string name="dpad_digit_search">Keresés számbillentyű megnyomásakor</string>
+    <string name="dpad_digit_search_text">Szöveg</string>
+    <string name="dpad_digit_search_numbers">Számok</string>
 </resources>

@@ -16,6 +16,7 @@ import org.fossify.contacts.databinding.FragmentLettersLayoutBinding
 import org.fossify.contacts.extensions.config
 import org.fossify.contacts.extensions.viewContact
 import org.fossify.contacts.helpers.LOCATION_CONTACTS_TAB
+import org.fossify.contacts.helpers.LetterHeaders
 import org.fossify.contacts.interfaces.RefreshContactsListener
 
 class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPagerFragment<MyViewPagerFragment.LetterLayout>(context, attributeSet) {
@@ -67,6 +68,10 @@ class ContactsFragment(context: Context, attributeSet: AttributeSet) : MyViewPag
                 }
             ).apply {
                 innerBinding.fragmentList.adapter = this
+            }
+
+            if (innerBinding.fragmentList.itemDecorationCount == 0) {
+                innerBinding.fragmentList.addItemDecoration(LetterHeaders())
             }
 
             if (context.areSystemAnimationsEnabled) {

@@ -71,6 +71,9 @@ class ContactsAdapter(
     private var config = activity.config
     private var textToHighlight = highlightText
 
+    /** Showing search results, not the whole list in its order. */
+    val isFiltered get() = textToHighlight.isNotEmpty()
+
     var startNameWithSurname = config.startNameWithSurname
     var showContactThumbnails = config.showContactThumbnails
     var showPhoneNumbers = config.showPhoneNumbers
@@ -159,7 +162,8 @@ class ContactsAdapter(
             }
 
             else -> {
-                if (showPhoneNumbers) org.fossify.commons.R.layout.item_contact_with_number else org.fossify.commons.R.layout.item_contact_without_number
+                // compact rows without photos, more contacts fit on the small screen
+                if (showPhoneNumbers) R.layout.item_contact_dpad_with_number else R.layout.item_contact_dpad_without_number
             }
         }
 
@@ -491,12 +495,12 @@ class ContactsAdapter(
                 findViewById<TextView>(org.fossify.commons.R.id.item_contact_number).apply {
                     text = if (textToHighlight.isEmpty()) numberText else numberText.highlightTextPart(textToHighlight, properPrimaryColor, false, true)
                     setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, if (viewType == VIEW_TYPE_GRID) fontSize else fontSize * 0.8f)
                 }
             }
 
             findViewById<ImageView>(org.fossify.commons.R.id.item_contact_image).apply {
-                beVisibleIf(showContactThumbnails)
+                beVisibleIf(showContactThumbnails && viewType == VIEW_TYPE_GRID)
                 if (profileIconClick != null && viewType != VIEW_TYPE_GRID) {
                     setBackgroundResource(R.drawable.selector_clickable_circle)
                     setOnClickListener {
@@ -513,7 +517,7 @@ class ContactsAdapter(
                 }
             }
 
-            if (showContactThumbnails) {
+            if (showContactThumbnails && viewType == VIEW_TYPE_GRID) {
                 val placeholderImage =
                     SimpleContactsHelper(context).getContactLetterIcon(fullName).toDrawable(resources)
                 if (contact.photoUri.isEmpty() && contact.photo == null) {

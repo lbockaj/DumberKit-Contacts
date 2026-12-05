@@ -32,4 +32,7 @@
     <string name="dpad_key_star">*</string>
     <string name="dpad_key_star_action">Jump to a letter (also the Ab button)</string>
     <string name="dpad_touch_input">Allow touch input</string>
+    <string name="dpad_digit_search">Search when a number key is pressed</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Numbers</string>
 </resources>

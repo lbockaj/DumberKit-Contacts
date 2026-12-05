@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Lilim</string>
     <string name="dpad_jump_to_letter">Pumunta sa titik</string>
     <string name="dpad_touch_input">Payagan ang touch input</string>
+    <string name="dpad_digit_search">Maghanap kapag pinindot ang numerong key</string>
+    <string name="dpad_digit_search_text">Teksto</string>
+    <string name="dpad_digit_search_numbers">Mga numero</string>
 </resources>

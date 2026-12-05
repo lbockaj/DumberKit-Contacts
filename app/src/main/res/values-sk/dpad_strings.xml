@@ -36,4 +36,7 @@
     <string name="dpad_key_star">*</string>
     <string name="dpad_key_star_action">Prejsť na písmeno (aj tlačidlo Ab)</string>
     <string name="dpad_touch_input">Povoliť dotykové ovládanie</string>
+    <string name="dpad_digit_search">Hľadať po stlačení číslice</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Čísla</string>
 </resources>

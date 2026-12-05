@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">濃淡</string>
     <string name="dpad_jump_to_letter">文字へ移動</string>
     <string name="dpad_touch_input">タッチ操作を許可</string>
+    <string name="dpad_digit_search">数字キーを押して検索</string>
+    <string name="dpad_digit_search_text">テキスト</string>
+    <string name="dpad_digit_search_numbers">数字</string>
 </resources>

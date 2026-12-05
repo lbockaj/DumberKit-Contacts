@@ -35,7 +35,6 @@ import org.fossify.contacts.helpers.applyDpadFocusHighlight
 import org.fossify.contacts.helpers.makeRoundAddButton
 import org.fossify.contacts.helpers.focusItem
 import org.fossify.contacts.helpers.matchesT9
-import org.fossify.contacts.helpers.toT9
 import org.fossify.contacts.interfaces.RefreshContactsListener
 import java.util.Locale
 
@@ -311,9 +310,13 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
             } as ArrayList
 
             filtered.sortBy {
-                val nameToDisplay = it.getNameToDisplay()
-                !getProperText(nameToDisplay, shouldNormalize).startsWith(fixedText, true) && !nameToDisplay.contains(fixedText, true) &&
-                    !nameToDisplay.toT9().startsWith(fixedText)
+                // names (or one of their words) starting with the text first, then names containing it, then other matches
+                val name = getProperText(it.getNameToDisplay(), shouldNormalize)
+                when {
+                    name.split(' ').any { word -> word.startsWith(fixedText, true) } || it.getNameToDisplay().matchesT9(fixedText) -> 0
+                    name.contains(fixedText, true) -> 1
+                    else -> 2
+                }
             }
 
             if (filtered.isEmpty() && this@MyViewPagerFragment is FavoritesFragment) {

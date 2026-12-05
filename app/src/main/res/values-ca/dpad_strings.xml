@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">To</string>
     <string name="dpad_jump_to_letter">Ves a la lletra</string>
     <string name="dpad_touch_input">Permet l’entrada tàctil</string>
+    <string name="dpad_digit_search">Cerca en prémer una tecla numèrica</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Números</string>
 </resources>

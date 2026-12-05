@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Адценне</string>
     <string name="dpad_jump_to_letter">Перайсці да літары</string>
     <string name="dpad_touch_input">Дазволіць сэнсарнае кіраванне</string>
+    <string name="dpad_digit_search">Шукаць пры націсканні лічбавай клавішы</string>
+    <string name="dpad_digit_search_text">Тэкст</string>
+    <string name="dpad_digit_search_numbers">Лічбы</string>
 </resources>

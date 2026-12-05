@@ -1,5 +1,8 @@
 package org.fossify.contacts
 
+import org.fossify.contacts.helpers.ContactsCache
+import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
+import org.fossify.commons.extensions.hasPermission
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
@@ -18,6 +21,9 @@ import androidx.core.widget.NestedScrollView
 import androidx.core.content.ContextCompat
 import org.fossify.commons.FossifyApp
 import org.fossify.commons.extensions.baseConfig
+import org.fossify.commons.R as CommonsR
+import org.fossify.commons.extensions.isAutoTheme
+import org.fossify.commons.extensions.isSystemInDarkMode
 import org.fossify.commons.extensions.checkAppIconColor
 import org.fossify.commons.helpers.IS_SYSTEM_THEME_ENABLED
 import org.fossify.commons.helpers.PREFS_KEY
@@ -30,13 +36,17 @@ import org.fossify.contacts.helpers.keepIconColorWithThemes
 import org.fossify.contacts.helpers.removeModdedAppWarning
 
 private const val ICON_ALIASES_MIGRATED = "dumberkit_red_icon_v3"
+private const val PHONE_NUMBERS_DEFAULT_SET = "dpad_phone_numbers_default_set"
 
 class App : FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         useRedIconByDefault()
         useSystemThemeByDefault()
-        showPhoneNumbersByDefault()
+        hidePhoneNumbersByDefault()
+        if (hasPermission(PERMISSION_READ_CONTACTS)) {
+            ContactsCache.preload(this)
+        }
         // Commons calls any build without one of its unused images (removed by the release shrinker) a "fake version"
         // and sends people to its website; this app is built from its own source on purpose
         baseConfig.appSideloadingStatus = SIDELOADING_FALSE
@@ -58,6 +68,7 @@ class App : FossifyApp() {
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
                 // runs inside the screen's own onCreate, before it sets up its themes
+                applyAutoThemeColors()
                 if (activity is CustomizationActivity) {
                     activity.keepIconColorWithThemes()
                 }
@@ -108,11 +119,13 @@ class App : FossifyApp() {
         }
     }
 
-    /** The list shows the phone numbers under the names unless turned off in the settings. */
-    private fun showPhoneNumbersByDefault() {
+    /** Only the names in the contact lists, the phone numbers under them can be turned on in the settings. */
+    private fun hidePhoneNumbersByDefault() {
         val prefs = getSharedPreferences(PREFS_KEY, MODE_PRIVATE)
-        if (!prefs.contains(SHOW_PHONE_NUMBERS)) {
-            baseConfig.showPhoneNumbers = true
+        // up to 1.0.1 the numbers were shown by default, the new default applies once to everyone
+        if (!prefs.contains(SHOW_PHONE_NUMBERS) || !prefs.getBoolean(PHONE_NUMBERS_DEFAULT_SET, false)) {
+            baseConfig.showPhoneNumbers = false
+            prefs.edit().putBoolean(PHONE_NUMBERS_DEFAULT_SET, true).apply()
         }
     }
 
@@ -187,6 +200,18 @@ class App : FossifyApp() {
         val focused = activity.currentFocus
         if (focused == null || focused is ScrollView || focused is NestedScrollView) {
             rows.firstOrNull { it.isShown }?.requestFocusFromTouch()
+        }
+    }
+
+    /**
+     * The "Auto light / dark" theme colors follow the system's dark mode. Commons does this in its splash screen, which
+     * the launcher skips for a faster start.
+     */
+    private fun applyAutoThemeColors() {
+        if (isAutoTheme()) {
+            val dark = isSystemInDarkMode()
+            baseConfig.textColor = getColor(if (dark) CommonsR.color.theme_dark_text_color else CommonsR.color.theme_light_text_color)
+            baseConfig.backgroundColor = getColor(if (dark) CommonsR.color.theme_dark_background_color else CommonsR.color.theme_light_background_color)
         }
     }
 }

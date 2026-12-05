@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">الدرجة</string>
     <string name="dpad_jump_to_letter">الانتقال إلى حرف</string>
     <string name="dpad_touch_input">السماح بالإدخال باللمس</string>
+    <string name="dpad_digit_search">البحث عند الضغط على مفتاح رقمي</string>
+    <string name="dpad_digit_search_text">نص</string>
+    <string name="dpad_digit_search_numbers">أرقام</string>
 </resources>

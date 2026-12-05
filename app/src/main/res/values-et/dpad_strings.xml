@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Toon</string>
     <string name="dpad_jump_to_letter">Hüppa tähele</string>
     <string name="dpad_touch_input">Luba puutesisend</string>
+    <string name="dpad_digit_search">Otsi numbriklahvi vajutamisel</string>
+    <string name="dpad_digit_search_text">Tekst</string>
+    <string name="dpad_digit_search_numbers">Numbrid</string>
 </resources>

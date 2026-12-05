@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nuanță</string>
     <string name="dpad_jump_to_letter">Salt la literă</string>
     <string name="dpad_touch_input">Permite introducerea prin atingere</string>
+    <string name="dpad_digit_search">Caută la apăsarea unei taste numerice</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Cifre</string>
 </resources>

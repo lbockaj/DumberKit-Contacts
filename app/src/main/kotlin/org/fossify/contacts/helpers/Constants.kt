@@ -7,6 +7,11 @@ import org.joda.time.DateTime
 
 const val GROUP = "group"
 const val DPAD_TOUCH_ENABLED = "dpad_touch_enabled"
+const val DPAD_DIGIT_SEARCH = "dpad_digit_search_mode"
+
+// how the search field types: letters (Traditional T9 ABC) or digits (123), also after a digit key in a list
+const val DIGIT_SEARCH_TEXT = 0
+const val DIGIT_SEARCH_NUMBERS = 1
 const val IS_FROM_SIMPLE_CONTACTS = "is_from_simple_contacts"
 const val ADD_NEW_CONTACT_NUMBER = "add_new_contact_number"
 const val DEFAULT_FILE_NAME = "contacts.vcf"

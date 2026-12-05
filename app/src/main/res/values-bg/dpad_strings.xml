@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Нюанс</string>
     <string name="dpad_jump_to_letter">Към буква</string>
     <string name="dpad_touch_input">Разрешаване на сензорно управление</string>
+    <string name="dpad_digit_search">Търсене при натискане на цифров клавиш</string>
+    <string name="dpad_digit_search_text">Текст</string>
+    <string name="dpad_digit_search_numbers">Цифри</string>
 </resources>

@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Blær</string>
     <string name="dpad_jump_to_letter">Fara á staf</string>
     <string name="dpad_touch_input">Leyfa snertiinntak</string>
+    <string name="dpad_digit_search">Leita þegar ýtt er á talnahnapp</string>
+    <string name="dpad_digit_search_text">Texti</string>
+    <string name="dpad_digit_search_numbers">Tölur</string>
 </resources>

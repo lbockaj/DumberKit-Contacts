@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">शेड</string>
     <string name="dpad_jump_to_letter">अक्षर पर जाएँ</string>
     <string name="dpad_touch_input">टच इनपुट की अनुमति दें</string>
+    <string name="dpad_digit_search">नंबर कुंजी दबाने पर खोजें</string>
+    <string name="dpad_digit_search_text">टेक्स्ट</string>
+    <string name="dpad_digit_search_numbers">संख्याएँ</string>
 </resources>

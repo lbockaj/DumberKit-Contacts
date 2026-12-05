@@ -11,6 +11,8 @@
     <dimen name="dpad_search_text_size">15sp</dimen>
     <dimen name="dpad_tabs_height">36dp</dimen>
     <dimen name="dpad_tab_icon_size">22dp</dimen>
+    <dimen name="dpad_list_row_padding_horizontal">14dp</dimen>
+    <dimen name="dpad_list_row_padding_vertical">5dp</dimen>
 
     <!-- launcher icon background, a YouTube-like red to tell the app apart from the system Contacts -->
     <color name="dpad_launcher_red">#FF0000</color>
@@ -18,16 +20,17 @@
     <color name="dpad_cancel_red">#E53935</color>
 
     <!-- contact detail -->
-    <dimen name="dpad_contact_photo_size">72dp</dimen>
+    <dimen name="dpad_contact_photo_size">52dp</dimen>
     <dimen name="dpad_contact_name_text_size">18sp</dimen>
-    <dimen name="dpad_detail_row_height">44dp</dimen>
+    <dimen name="dpad_detail_row_height">40dp</dimen>
     <dimen name="dpad_detail_icon_size">24dp</dimen>
     <dimen name="dpad_detail_text_size">16sp</dimen>
     <dimen name="dpad_detail_section_icon_height">46dp</dimen>
     <dimen name="dpad_default_number_star_size">14dp</dimen>
     <dimen name="dpad_side_action_size">56dp</dimen>
     <dimen name="dpad_side_action_padding">10dp</dimen>
-    <dimen name="dpad_round_add_button_size">64dp</dimen>
+    <dimen name="dpad_round_add_button_size">46dp</dimen>
+    <dimen name="dpad_round_add_button_margin_top">20dp</dimen>
     <dimen name="dpad_letter_cell_height">34dp</dimen>
     <dimen name="dpad_about_key_width">104dp</dimen>
     <!-- no donation dialogs and store links from Commons -->

@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nuança</string>
     <string name="dpad_jump_to_letter">Anar a la letra</string>
     <string name="dpad_touch_input">Permetre la picada tactila</string>
+    <string name="dpad_digit_search">Cercar en quichant una tòca numerica</string>
+    <string name="dpad_digit_search_text">Tèxte</string>
+    <string name="dpad_digit_search_numbers">Nombres</string>
 </resources>

@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Odcień</string>
     <string name="dpad_jump_to_letter">Przejdź do litery</string>
     <string name="dpad_touch_input">Zezwalaj na sterowanie dotykiem</string>
+    <string name="dpad_digit_search">Szukaj po naciśnięciu klawisza cyfry</string>
+    <string name="dpad_digit_search_text">Tekst</string>
+    <string name="dpad_digit_search_numbers">Cyfry</string>
 </resources>

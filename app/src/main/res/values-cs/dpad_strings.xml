@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Odstín</string>
     <string name="dpad_jump_to_letter">Přejít na písmeno</string>
     <string name="dpad_touch_input">Povolit dotykové ovládání</string>
+    <string name="dpad_digit_search">Hledat po stisku číslice</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Čísla</string>
 </resources>

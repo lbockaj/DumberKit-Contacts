@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Tonis</string>
     <string name="dpad_jump_to_letter">Pāriet uz burtu</string>
     <string name="dpad_touch_input">Atļaut skārienievadi</string>
+    <string name="dpad_digit_search">Meklēt, nospiežot ciparu taustiņu</string>
+    <string name="dpad_digit_search_text">Teksts</string>
+    <string name="dpad_digit_search_numbers">Cipari</string>
 </resources>

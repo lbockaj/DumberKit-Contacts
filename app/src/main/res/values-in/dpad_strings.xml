@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Corak</string>
     <string name="dpad_jump_to_letter">Lompat ke huruf</string>
     <string name="dpad_touch_input">Izinkan input sentuh</string>
+    <string name="dpad_digit_search">Cari saat tombol angka ditekan</string>
+    <string name="dpad_digit_search_text">Teks</string>
+    <string name="dpad_digit_search_numbers">Angka</string>
 </resources>

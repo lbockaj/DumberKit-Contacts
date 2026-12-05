@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Shade</string>
     <string name="dpad_jump_to_letter">Jump to letter</string>
     <string name="dpad_touch_input">Allow touch input</string>
+    <string name="dpad_digit_search">Search when a number key is pressed</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Numbers</string>
 </resources>

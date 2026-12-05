@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Nyans</string>
     <string name="dpad_jump_to_letter">Gå till bokstav</string>
     <string name="dpad_touch_input">Tillåt pekinmatning</string>
+    <string name="dpad_digit_search">Sök när en siffertangent trycks</string>
+    <string name="dpad_digit_search_text">Text</string>
+    <string name="dpad_digit_search_numbers">Siffror</string>
 </resources>

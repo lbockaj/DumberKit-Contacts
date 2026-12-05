@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Odtenek</string>
     <string name="dpad_jump_to_letter">Skoči na črko</string>
     <string name="dpad_touch_input">Dovoli vnos z dotikom</string>
+    <string name="dpad_digit_search">Iskanje ob pritisku številske tipke</string>
+    <string name="dpad_digit_search_text">Besedilo</string>
+    <string name="dpad_digit_search_numbers">Številke</string>
 </resources>

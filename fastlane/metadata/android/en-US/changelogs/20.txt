@@ -1,0 +1,6 @@
+• Number keys open the search: by text or by numbers (T9)
+• List split by letters, compact rows without photos
+• The list shows right away at the start
+• Phone numbers under the names off by default
+• Faster start without the app icon screen
+• Better search order, no focus flash when closing it

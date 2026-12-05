@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Sävy</string>
     <string name="dpad_jump_to_letter">Siirry kirjaimeen</string>
     <string name="dpad_touch_input">Salli kosketusohjaus</string>
+    <string name="dpad_digit_search">Hae numeronäppäintä painettaessa</string>
+    <string name="dpad_digit_search_text">Teksti</string>
+    <string name="dpad_digit_search_numbers">Numerot</string>
 </resources>

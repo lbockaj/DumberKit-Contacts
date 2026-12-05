@@ -7,4 +7,7 @@
     <string name="dpad_pick_shade">Scáth</string>
     <string name="dpad_jump_to_letter">Léim go litir</string>
     <string name="dpad_touch_input">Ceadaigh ionchur tadhaill</string>
+    <string name="dpad_digit_search">Cuardaigh nuair a bhrúitear eochair uimhreach</string>
+    <string name="dpad_digit_search_text">Téacs</string>
+    <string name="dpad_digit_search_numbers">Uimhreacha</string>
 </resources>
